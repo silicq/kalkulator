@@ -61,9 +61,9 @@ def main():
             op = get_operation()
             n = get_number()
             sentence = f"{sentence} {op} {str(n)} "
+            before = result
             result = solve(result, op, n)
-            
-            print("Your sentence now:", sentence + "=", result)
+            print(f"{before} {op} {n} = {result}")
     except Stop:
         print("\nThank you for coming!")
         input("Press Enter to exit program.")
