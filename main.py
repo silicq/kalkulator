@@ -1,3 +1,7 @@
+from history import Database
+
+db = Database("./history")
+
 # Available operations and STOP symbol
 operations = [ "+", "-", "*", "/", "**", "%", "#"]
 STOP = "#"
