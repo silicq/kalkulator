@@ -2,12 +2,17 @@ import tkinter as tk
 
 window = tk.Tk()
 window.title("calc")
-window.geometry("250x380")
+window.geometry("250x380") 
+
+display = tk.Frame(window)
+keyboard = tk.Frame(window)
+
+display.pack(fill="x")
+keyboard.pack(fill="both", expand=True)
 
 entry = tk.Entry(window)
-entry.grid(columnspan=4, ipadx=70)
 
-keyboard = [
+keyboardC = [
     ["%", "ce", "c", "back"],
     [1,     2,    3,  "x"],
     [4,     5,    6,  "/"],
@@ -15,8 +20,10 @@ keyboard = [
     ["=",   0,   ".", "-"],
 ]
 
-for y, row in enumerate(keyboard):
+for y, row in enumerate(keyboardC):
     for x, sym in enumerate(row):
-        tk.Button(window, text=sym, width=5, height=2).grid(row=y, column=x, padx=2, pady=2)
+        tk.Button(keyboard, text=sym).grid(row=y, column=x, sticky="nsew", padx=1, pady=1)
+        keyboard.columnconfigure(x, weight=1)
+        keyboard.rowconfigure(y, weight=1)
 
 window.mainloop()
