@@ -10,11 +10,11 @@ keyboard = tk.Frame(window)
 display.pack(fill="x")
 keyboard.pack(fill="both", expand=True)
 
-entry = tk.Entry(window)
+entry = tk.Entry(display)
 
 keyboardC = [
     ["%", "ce", "c", "back"],
-    [1,     2,    3,  "x"],
+    [1,     2,    3,  "*"],
     [4,     5,    6,  "/"],
     [4,     5,    6,  "+"],
     ["=",   0,   ".", "-"],
